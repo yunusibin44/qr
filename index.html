@@ -1256,7 +1256,17 @@
 
 
   <!-- Google tag (gtag.js) -->
-<script async="" src="/mxcw/"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const gatewayUrl = new URL('/mxcw/', window.location.origin).href;
+  if (Array.from(document.scripts).some((script) => script.src === gatewayUrl)) return;
+
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = gatewayUrl;
+  document.head.appendChild(tag);
+}, { once: true });
+</script>
 <script>
 
   window.dataLayer = window.dataLayer || [];
